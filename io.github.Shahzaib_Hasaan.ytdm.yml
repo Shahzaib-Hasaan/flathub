@@ -2,8 +2,6 @@ app-id: io.github.Shahzaib_Hasaan.ytdm
 runtime: org.freedesktop.Platform
 runtime-version: '24.08'
 sdk: org.freedesktop.Sdk
-base: org.electronjs.Electron2.BaseApp
-base-version: '24.08'
 command: ytdm
 separate-locales: false
 
@@ -19,6 +17,15 @@ finish-args:
   - --talk-name=org.kde.StatusNotifierWatcher
 
 modules:
+  # zypak: run Electron's sandboxed subprocesses inside the Flatpak sandbox.
+  # Built from source instead of via org.electronjs.Electron2.BaseApp, which
+  # fails to check out on Fedora 44 (fchownat: Operation not permitted).
+  - name: zypak
+    sources:
+      - type: git
+        url: https://github.com/refi64/zypak
+        tag: v2025.09
+        commit: 693a71c5ffa80ec9c9ce2ae03b1ccc493c698e53
   - name: ytdm
     buildsystem: simple
     build-commands:
